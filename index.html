@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFixLabs - Dashboard General</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-2 text-white">
+                <i class="fa-solid fa-microchip fa-xl text-info"></i>
+                <span class="fs-5 fw-bold logo-text">SmartFixLabs</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column py-3 h-100 justify-content-between">
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reception/index.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Recepción</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="repairs/index.html" class="nav-link">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Reparaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="inventory/index.html" class="nav-link">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="ecommerce/index.html" class="nav-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>E-commerce</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="quotes/index.html" class="nav-link">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Cotizador</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="nav flex-column mb-4">
+                <li class="nav-item">
+                    <a href="settings/index.html" class="nav-link">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link text-white p-0 d-none d-md-block" id="sidebarToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+                <button class="btn btn-link text-white p-0 d-md-none" id="mobileToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+
+                <div class="search-bar d-none d-md-flex">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar en todo el sistema...">
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <div class="position-relative cursor-pointer">
+                    <i class="fa-regular fa-bell fs-5 text-muted"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.6rem;">
+                        3
+                    </span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="text-end d-none d-md-block">
+                        <div class="fw-bold fs-6">Alex Tech</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Administrador</div>
+                    </div>
+                    <div class="user-avatar">AT</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Global Dashboard Content -->
+        <div class="container-fluid p-0">
+            <div class="mb-4">
+                <h2 class="mb-1">Visión General</h2>
+                <p class="text-muted mb-0">Resumen de actividad y métricas clave.</p>
+            </div>
+
+            <!-- Global Stats -->
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="card-glass stat-card">
+                        <div>
+                            <div class="text-muted mb-1" style="font-size: 0.85rem;">Ingresos Mes</div>
+                            <div class="fs-3 fw-bold text-success">$12,450</div>
+                            <div class="text-muted" style="font-size: 0.75rem;"><i
+                                    class="fa-solid fa-arrow-up text-success"></i> +15% vs mes anterior</div>
+                        </div>
+                        <div class="stat-icon bg-success-subtle text-success">
+                            <i class="fa-solid fa-chart-area"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="card-glass stat-card">
+                        <div>
+                            <div class="text-muted mb-1" style="font-size: 0.85rem;">Reparaciones Activas</div>
+                            <div class="fs-3 fw-bold">24</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">8 urgentes</div>
+                        </div>
+                        <div class="stat-icon bg-primary-subtle text-primary">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="card-glass stat-card">
+                        <div>
+                            <div class="text-muted mb-1" style="font-size: 0.85rem;">Clientes Nuevos</div>
+                            <div class="fs-3 fw-bold">18</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Esta semana</div>
+                        </div>
+                        <div class="stat-icon bg-info-subtle text-info">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="card-glass stat-card">
+                        <div>
+                            <div class="text-muted mb-1" style="font-size: 0.85rem;">Alertas Stock</div>
+                            <div class="fs-3 fw-bold text-warning">5</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Items bajos</div>
+                        </div>
+                        <div class="stat-icon bg-warning-subtle text-warning">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Activity Feed -->
+                <div class="col-12 col-lg-8">
+                    <div class="card-glass h-100">
+                        <h5 class="mb-4">Actividad Reciente</h5>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="bg-primary-subtle rounded-circle p-2 d-flex align-items-center justify-content-center"
+                                style="width: 40px; height: 40px;">
+                                <i class="fa-solid fa-ticket text-primary"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Nuevo ticket creado #T-4924</div>
+                                <div class="text-muted small">Cliente: Juan Pérez - iPhone 12</div>
+                                <div class="text-muted style='font-size: 0.7rem;'">Hace 10 min</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="bg-success-subtle rounded-circle p-2 d-flex align-items-center justify-content-center"
+                                style="width: 40px; height: 40px;">
+                                <i class="fa-solid fa-check text-success"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Reparación Finalizada #T-4921</div>
+                                <div class="text-muted small">Técnico: Roberto M. - Samsung S22</div>
+                                <div class="text-muted style='font-size: 0.7rem;'">Hace 45 min</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="bg-warning-subtle rounded-circle p-2 d-flex align-items-center justify-content-center"
+                                style="width: 40px; height: 40px;">
+                                <i class="fa-solid fa-boxes-packing text-warning"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Stock Bajo: Pantalla iPhone 11</div>
+                                <div class="text-muted small">Quedan 2 unidades</div>
+                                <div class="text-muted style='font-size: 0.7rem;'">Hace 2 horas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="col-12 col-lg-4">
+                    <div class="card-glass h-100">
+                        <h5 class="mb-4">Accesos Rápidos</h5>
+                        <div class="d-grid gap-3">
+                            <button class="btn btn-outline-light text-start p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-plus-circle fa-lg text-primary"></i>
+                                <span>Nuevo Ingreso</span>
+                            </button>
+                            <button class="btn btn-outline-light text-start p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-list-check fa-lg text-info"></i>
+                                <span>Ver Mis Tareas</span>
+                            </button>
+                            <button class="btn btn-outline-light text-start p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-cart-plus fa-lg text-success"></i>
+                                <span>Venta Rápida</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

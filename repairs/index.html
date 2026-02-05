@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFixLabs - Reparaciones</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-2 text-white">
+                <i class="fa-solid fa-microchip fa-xl text-info"></i>
+                <span class="fs-5 fw-bold logo-text">SmartFixLabs</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column py-3 h-100 justify-content-between">
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../reception/index.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Recepción</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../repairs/index.html" class="nav-link active">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Reparaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../inventory/index.html" class="nav-link">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../ecommerce/index.html" class="nav-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>E-commerce</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../quotes/index.html" class="nav-link">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Cotizador</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="nav flex-column mb-4">
+                <li class="nav-item">
+                    <a href="../settings/index.html" class="nav-link">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link text-white p-0 d-none d-md-block" id="sidebarToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+                <button class="btn btn-link text-white p-0 d-md-none" id="mobileToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+
+                <div class="search-bar d-none d-md-flex">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar reparación...">
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <div class="position-relative cursor-pointer">
+                    <i class="fa-regular fa-bell fs-5 text-muted"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.6rem;">
+                        3
+                    </span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="text-end d-none d-md-block">
+                        <div class="fw-bold fs-6">Alex Tech</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Administrador</div>
+                    </div>
+                    <div class="user-avatar">AT</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Repairs Content -->
+        <div class="container-fluid p-0">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">Gestión de Reparaciones</h2>
+                    <p class="text-muted mb-0">Tablero Kanban de seguimiento técnico</p>
+                </div>
+            </div>
+
+            <!-- Kanban Board -->
+            <div class="row g-4 overflow-auto flex-nowrap pb-4" style="min-height: 70vh;">
+                <!-- Column: Pending -->
+                <div class="col-12 col-md-4 col-xl-3">
+                    <div class="card-glass h-100 pb-2">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold text-muted text-uppercase mb-0">En Espera <span
+                                    class="badge bg-secondary ms-2">4</span></h6>
+                        </div>
+
+                        <!-- Repair Card -->
+                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-secondary shadow-sm">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge bg-danger-subtle text-danger">Urgente</span>
+                                <small class="text-muted">#T-4919</small>
+                            </div>
+                            <h6 class="mb-1">MacBook Pro 16" - No carga</h6>
+                            <p class="small text-muted mb-2">Cliente: Design Studio</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="user-avatar" style="width: 24px; height: 24px; font-size: 0.7rem;">JD</div>
+                                <small class="text-muted">Hace 1d</small>
+                            </div>
+                        </div>
+
+                        <!-- Repair Card -->
+                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-secondary shadow-sm">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge bg-warning-subtle text-warning">Normal</span>
+                                <small class="text-muted">#T-4925</small>
+                            </div>
+                            <h6 class="mb-1">PS5 - HDMI roto</h6>
+                            <p class="small text-muted mb-2">Cliente: Luis G.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="user-avatar" style="width: 24px; height: 24px; font-size: 0.7rem;">AT</div>
+                                <small class="text-muted">Hace 4h</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column: In Progress -->
+                <div class="col-12 col-md-4 col-xl-3">
+                    <div class="card-glass h-100 pb-2" style="border-top: 3px solid var(--primary-color);">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold text-primary text-uppercase mb-0">En Progreso <span
+                                    class="badge bg-primary ms-2">2</span></h6>
+                        </div>
+
+                        <!-- Repair Card -->
+                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-primary shadow-sm">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge bg-info-subtle text-info">Diagnóstico</span>
+                                <small class="text-muted">#T-4922</small>
+                            </div>
+                            <h6 class="mb-1">Dell XPS 13 - Pantalla Azul</h6>
+                            <p class="small text-muted mb-2">Cliente: Tech Corp</p>
+                            <div class="progress mb-2" style="height: 4px;">
+                                <div class="progress-bar bg-primary" style="width: 40%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="user-avatar" style="width: 24px; height: 24px; font-size: 0.7rem;">MR</div>
+                                <small class="text-muted">Carlos R.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column: Testing -->
+                <div class="col-12 col-md-4 col-xl-3">
+                    <div class="card-glass h-100 pb-2">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold text-info text-uppercase mb-0">Pruebas / QA <span
+                                    class="badge bg-info ms-2">1</span></h6>
+                        </div>
+
+                        <!-- Repair Card -->
+                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-secondary shadow-sm">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge bg-primary-subtle text-primary">Revisión</span>
+                                <small class="text-muted">#T-4918</small>
+                            </div>
+                            <h6 class="mb-1">iPhone 13 - Cambio Pantalla</h6>
+                            <p class="small text-muted mb-2">Cliente: Sofia L.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="user-avatar" style="width: 24px; height: 24px; font-size: 0.7rem;">AT</div>
+                                <small class="text-muted">Testing FaceID</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column: Done -->
+                <div class="col-12 col-md-4 col-xl-3">
+                    <div class="card-glass h-100 pb-2" style="border-top: 3px solid #22c55e;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold text-success text-uppercase mb-0">Listo <span
+                                    class="badge bg-success ms-2">3</span></h6>
+                        </div>
+
+                        <!-- Repair Card -->
+                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-success shadow-sm"
+                            style="opacity: 0.8;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge bg-success-subtle text-success">Facturar</span>
+                                <small class="text-muted">#T-4915</small>
+                            </div>
+                            <h6 class="mb-1">Asus ROG - Limpieza</h6>
+                            <p class="small text-muted mb-2">Cliente: Juan G.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="text-success"><i class="fa-solid fa-check-circle"></i> Completado</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

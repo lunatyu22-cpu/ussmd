@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFixLabs - Cotizador</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-2 text-white">
+                <i class="fa-solid fa-microchip fa-xl text-info"></i>
+                <span class="fs-5 fw-bold logo-text">SmartFixLabs</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column py-3 h-100 justify-content-between">
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../reception/index.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Recepción</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../repairs/index.html" class="nav-link">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Reparaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../inventory/index.html" class="nav-link">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../ecommerce/index.html" class="nav-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>E-commerce</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../quotes/index.html" class="nav-link active">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Cotizador</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="nav flex-column mb-4">
+                <li class="nav-item">
+                    <a href="../settings/index.html" class="nav-link">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link text-white p-0 d-none d-md-block" id="sidebarToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+                <button class="btn btn-link text-white p-0 d-md-none" id="mobileToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+
+                <div class="search-bar d-none d-md-flex">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar cotización...">
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <div class="position-relative cursor-pointer">
+                    <i class="fa-regular fa-bell fs-5 text-muted"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.6rem;">
+                        3
+                    </span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="text-end d-none d-md-block">
+                        <div class="fw-bold fs-6">Alex Tech</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Administrador</div>
+                    </div>
+                    <div class="user-avatar">AT</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quotes Content -->
+        <div class="container-fluid p-0">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">Cotizador Rápido</h2>
+                    <p class="text-muted mb-0">Generar presupuestos para clientes.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Quote Form -->
+                <div class="col-12 col-lg-8">
+                    <div class="card-glass h-100">
+                        <h5 class="mb-4">Nueva Cotización</h5>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Cliente / Empresa</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary"
+                                    placeholder="Nombre del cliente">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Dispositivo</label>
+                                    <input type="text" class="form-control bg-dark text-light border-secondary"
+                                        placeholder="Ej: iPhone 12">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Falla Reportada</label>
+                                    <input type="text" class="form-control bg-dark text-light border-secondary"
+                                        placeholder="Ej: Pantalla rota">
+                                </div>
+                            </div>
+
+                            <hr class="border-secondary my-4">
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Servicios / Repuestos</label>
+                                <div class="d-flex gap-2 mb-2">
+                                    <input type="text" class="form-control bg-dark text-light border-secondary w-75"
+                                        placeholder="Descripción">
+                                    <input type="number" class="form-control bg-dark text-light border-secondary w-25"
+                                        placeholder="Precio">
+                                </div>
+                                <div class="d-flex gap-2 mb-2">
+                                    <input type="text" class="form-control bg-dark text-light border-secondary w-75"
+                                        placeholder="Mano de obra">
+                                    <input type="number" class="form-control bg-dark text-light border-secondary w-25"
+                                        placeholder="Precio">
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-light mt-2"><i
+                                        class="fa-solid fa-plus"></i> Agregar Item</button>
+                            </div>
+
+                            <div
+                                class="d-flex justify-content-between align-items-center mt-4 p-3 rounded bg-secondary bg-opacity-10">
+                                <span class="fs-5 fw-bold">Total Estimado:</span>
+                                <span class="fs-4 fw-bold text-accent">$0.00</span>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-3 mt-4">
+                                <button type="button" class="btn btn-outline-light">Guardar Borrador</button>
+                                <button type="submit" class="btn btn-primary-glow px-4">Generar PDF</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Quotes -->
+                <div class="col-12 col-lg-4">
+                    <div class="card-glass h-100">
+                        <h5 class="mb-3">Historial Reciente</h5>
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li
+                                class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center px-0 py-3">
+                                <div>
+                                    <div class="fw-bold">Juan M. - iPad Pro</div>
+                                    <small class="text-muted">#QT-1024 • Hace 2h</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold">$350</div>
+                                    <span class="badge bg-warning-subtle text-warning">Pendiente</span>
+                                </div>
+                            </li>
+                            <li
+                                class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center px-0 py-3">
+                                <div>
+                                    <div class="fw-bold">Empresa X - Mantenimiento</div>
+                                    <small class="text-muted">#QT-1023 • Ayer</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold">$1200</div>
+                                    <span class="badge bg-success-subtle text-success">Aprobado</span>
+                                </div>
+                            </li>
+                            <li
+                                class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center px-0 py-3">
+                                <div>
+                                    <div class="fw-bold">Ana L. - Cambio Batería</div>
+                                    <small class="text-muted">#QT-1022 • 03 Feb</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold">$40</div>
+                                    <span class="badge bg-danger-subtle text-danger">Rechazado</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFixLabs - Configuración</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-2 text-white">
+                <i class="fa-solid fa-microchip fa-xl text-info"></i>
+                <span class="fs-5 fw-bold logo-text">SmartFixLabs</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column py-3 h-100 justify-content-between">
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../reception/index.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Recepción</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../repairs/index.html" class="nav-link">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Reparaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../inventory/index.html" class="nav-link">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../ecommerce/index.html" class="nav-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>E-commerce</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../quotes/index.html" class="nav-link">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Cotizador</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="nav flex-column mb-4">
+                <li class="nav-item">
+                    <a href="../settings/index.html" class="nav-link active">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link text-white p-0 d-none d-md-block" id="sidebarToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+                <button class="btn btn-link text-white p-0 d-md-none" id="mobileToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+
+                <div class="search-bar d-none d-md-flex">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar configuración...">
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <div class="position-relative cursor-pointer">
+                    <i class="fa-regular fa-bell fs-5 text-muted"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.6rem;">
+                        3
+                    </span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="text-end d-none d-md-block">
+                        <div class="fw-bold fs-6">Alex Tech</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Administrador</div>
+                    </div>
+                    <div class="user-avatar">AT</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid p-0">
+            <h2 class="mb-4">Configuración del Sistema</h2>
+
+            <div class="row g-4">
+                <!-- Settings Menu -->
+                <div class="col-md-4 col-xl-3">
+                    <div class="card-glass p-0 overflow-hidden">
+                        <div class="list-group list-group-flush bg-transparent">
+                            <a href="#"
+                                class="list-group-item list-group-item-action bg-transparent text-light active border-secondary px-4 py-3">
+                                <i class="fa-solid fa-user me-2"></i> Perfil
+                            </a>
+                            <a href="#"
+                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                <i class="fa-solid fa-users-gear me-2"></i> Usuarios y Roles
+                            </a>
+                            <a href="#"
+                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                <i class="fa-solid fa-bell me-2"></i> Notificaciones
+                            </a>
+                            <a href="#"
+                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                <i class="fa-solid fa-file-invoice me-2"></i> Facturación
+                            </a>
+                            <a href="#"
+                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                <i class="fa-solid fa-shield-halved me-2"></i> Seguridad
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="col-md-8 col-xl-9">
+                    <div class="card-glass h-100">
+                        <h5 class="mb-4">Editar Perfil</h5>
+
+                        <div class="d-flex align-items-center justify-content-center mb-4">
+                            <div class="position-relative">
+                                <div class="user-avatar" style="width: 100px; height: 100px; font-size: 2rem;">AT</div>
+                                <button class="btn btn-sm btn-primary rounded-circle position-absolute bottom-0 end-0">
+                                    <i class="fa-solid fa-camera"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <form>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Nombre Completo</label>
+                                    <input type="text" class="form-control bg-dark text-light border-secondary"
+                                        value="Alex Tech">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Correo Electrónico</label>
+                                    <input type="email" class="form-control bg-dark text-light border-secondary"
+                                        value="alex@smartfix.com">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Rol</label>
+                                <select class="form-select bg-dark text-light border-secondary">
+                                    <option selected>Administrador</option>
+                                    <option>Técnico</option>
+                                    <option>Recepción</option>
+                                </select>
+                            </div>
+
+                            <div class="form-check form-switch mb-4">
+                                <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked>
+                                <label class="form-check-label text-light" for="flexSwitchCheckChecked">Activar
+                                    autenticación de dos factores</label>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary-glow px-4">Guardar Cambios</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
