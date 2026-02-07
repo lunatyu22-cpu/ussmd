@@ -34,7 +34,7 @@
         <div class="d-flex flex-column py-3 h-100 justify-content-between">
             <ul class="nav flex-column mb-auto">
                 <li class="nav-item">
-                    <a href="../index.html" class="nav-link">
+                    <a href="../dashboard/index.html" class="nav-link">
                         <i class="fa-solid fa-chart-line"></i>
                         <span>Dashboard</span>
                     </a>
@@ -134,23 +134,23 @@
                     <div class="card-glass p-0 overflow-hidden">
                         <div class="list-group list-group-flush bg-transparent">
                             <a href="#"
-                                class="list-group-item list-group-item-action bg-transparent text-light active border-secondary px-4 py-3">
+                                class="list-group-item list-group-item-action bg-transparent text-theme active border-theme px-4 py-3">
                                 <i class="fa-solid fa-user me-2"></i> Perfil
                             </a>
                             <a href="#"
-                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                class="list-group-item list-group-item-action bg-transparent text-muted-theme border-theme px-4 py-3">
                                 <i class="fa-solid fa-users-gear me-2"></i> Usuarios y Roles
                             </a>
                             <a href="#"
-                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                class="list-group-item list-group-item-action bg-transparent text-muted-theme border-theme px-4 py-3">
                                 <i class="fa-solid fa-bell me-2"></i> Notificaciones
                             </a>
                             <a href="#"
-                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                class="list-group-item list-group-item-action bg-transparent text-muted-theme border-theme px-4 py-3">
                                 <i class="fa-solid fa-file-invoice me-2"></i> Facturación
                             </a>
                             <a href="#"
-                                class="list-group-item list-group-item-action bg-transparent text-muted border-secondary px-4 py-3">
+                                class="list-group-item list-group-item-action bg-transparent text-muted-theme border-theme px-4 py-3">
                                 <i class="fa-solid fa-shield-halved me-2"></i> Seguridad
                             </a>
                         </div>
@@ -175,19 +175,18 @@
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
                                     <label class="form-label text-muted small">Nombre Completo</label>
-                                    <input type="text" class="form-control bg-dark text-light border-secondary"
-                                        value="Alex Tech">
+                                    <input type="text" class="form-control form-control-theme" value="Alex Tech">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label text-muted small">Correo Electrónico</label>
-                                    <input type="email" class="form-control bg-dark text-light border-secondary"
+                                    <input type="email" class="form-control form-control-theme"
                                         value="alex@smartfix.com">
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label text-muted small">Rol</label>
-                                <select class="form-select bg-dark text-light border-secondary">
+                                <select class="form-select form-select-theme">
                                     <option selected>Administrador</option>
                                     <option>Técnico</option>
                                     <option>Recepción</option>
@@ -196,7 +195,7 @@
 
                             <div class="form-check form-switch mb-4">
                                 <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked>
-                                <label class="form-check-label text-light" for="flexSwitchCheckChecked">Activar
+                                <label class="form-check-label text-theme" for="flexSwitchCheckChecked">Activar
                                     autenticación de dos factores</label>
                             </div>
 
@@ -213,6 +212,7 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/rbac-sidebar.js"></script>
 </body>
 
 </html>

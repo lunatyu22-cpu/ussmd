@@ -34,7 +34,7 @@
         <div class="d-flex flex-column py-3 h-100 justify-content-between">
             <ul class="nav flex-column mb-auto">
                 <li class="nav-item">
-                    <a href="../index.html" class="nav-link">
+                    <a href="../dashboard/index.html" class="nav-link">
                         <i class="fa-solid fa-chart-line"></i>
                         <span>Dashboard</span>
                     </a>
@@ -142,36 +142,36 @@
                         <form>
                             <div class="mb-3">
                                 <label class="form-label text-muted small">Cliente / Empresa</label>
-                                <input type="text" class="form-control bg-dark text-light border-secondary"
+                                <input type="text" class="form-control form-control-theme"
                                     placeholder="Nombre del cliente">
                             </div>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
                                     <label class="form-label text-muted small">Dispositivo</label>
-                                    <input type="text" class="form-control bg-dark text-light border-secondary"
+                                    <input type="text" class="form-control form-control-theme"
                                         placeholder="Ej: iPhone 12">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label text-muted small">Falla Reportada</label>
-                                    <input type="text" class="form-control bg-dark text-light border-secondary"
+                                    <input type="text" class="form-control form-control-theme"
                                         placeholder="Ej: Pantalla rota">
                                 </div>
                             </div>
 
-                            <hr class="border-secondary my-4">
+                            <hr class="border-theme my-4">
 
                             <div class="mb-3">
                                 <label class="form-label text-muted small">Servicios / Repuestos</label>
                                 <div class="d-flex gap-2 mb-2">
-                                    <input type="text" class="form-control bg-dark text-light border-secondary w-75"
+                                    <input type="text" class="form-control form-control-theme w-75"
                                         placeholder="Descripción">
-                                    <input type="number" class="form-control bg-dark text-light border-secondary w-25"
+                                    <input type="number" class="form-control form-control-theme w-25"
                                         placeholder="Precio">
                                 </div>
                                 <div class="d-flex gap-2 mb-2">
-                                    <input type="text" class="form-control bg-dark text-light border-secondary w-75"
+                                    <input type="text" class="form-control form-control-theme w-75"
                                         placeholder="Mano de obra">
-                                    <input type="number" class="form-control bg-dark text-light border-secondary w-25"
+                                    <input type="number" class="form-control form-control-theme w-25"
                                         placeholder="Precio">
                                 </div>
                                 <button type="button" class="btn btn-sm btn-outline-light mt-2"><i
@@ -179,7 +179,7 @@
                             </div>
 
                             <div
-                                class="d-flex justify-content-between align-items-center mt-4 p-3 rounded bg-secondary bg-opacity-10">
+                                class="d-flex justify-content-between align-items-center mt-4 p-3 rounded bg-card-theme border border-theme">
                                 <span class="fs-5 fw-bold">Total Estimado:</span>
                                 <span class="fs-4 fw-bold text-accent">$0.00</span>
                             </div>
@@ -198,7 +198,7 @@
                         <h5 class="mb-3">Historial Reciente</h5>
                         <ul class="list-group list-group-flush bg-transparent">
                             <li
-                                class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center px-0 py-3">
+                                class="list-group-item bg-transparent text-theme border-theme d-flex justify-content-between align-items-center px-0 py-3">
                                 <div>
                                     <div class="fw-bold">Juan M. - iPad Pro</div>
                                     <small class="text-muted">#QT-1024 • Hace 2h</small>
@@ -209,7 +209,7 @@
                                 </div>
                             </li>
                             <li
-                                class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center px-0 py-3">
+                                class="list-group-item bg-transparent text-theme border-theme d-flex justify-content-between align-items-center px-0 py-3">
                                 <div>
                                     <div class="fw-bold">Empresa X - Mantenimiento</div>
                                     <small class="text-muted">#QT-1023 • Ayer</small>
@@ -220,7 +220,7 @@
                                 </div>
                             </li>
                             <li
-                                class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center px-0 py-3">
+                                class="list-group-item bg-transparent text-theme border-theme d-flex justify-content-between align-items-center px-0 py-3">
                                 <div>
                                     <div class="fw-bold">Ana L. - Cambio Batería</div>
                                     <small class="text-muted">#QT-1022 • 03 Feb</small>
@@ -240,6 +240,51 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/rbac-sidebar.js"></script>
+    <!-- Quotes Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('form');
+            if (form) {
+                const totalDisplay = document.querySelector('.text-accent');
+
+                function calculateTotal() {
+                    let total = 0;
+                    const priceInputs = form.querySelectorAll('input[type="number"]');
+                    priceInputs.forEach(input => {
+                        const val = parseFloat(input.value) || 0;
+                        total += val;
+                    });
+                    if (totalDisplay) {
+                        totalDisplay.textContent = '$' + total.toFixed(2);
+                    }
+                }
+
+                // Listen for changes in inputs
+                form.addEventListener('input', (e) => {
+                    if (e.target.type === 'number') {
+                        calculateTotal();
+                    }
+                });
+
+                // Add Item Button Logic (Simple Mock)
+                const addItemBtn = form.querySelector('.fa-plus').parentElement;
+                if (addItemBtn) {
+                    addItemBtn.addEventListener('click', () => {
+                        const container = addItemBtn.previousElementSibling.parentElement; // div.mb-3
+                        const newRow = document.createElement('div');
+                        newRow.className = 'd-flex gap-2 mb-2';
+                        newRow.innerHTML = `
+                            <input type="text" class="form-control form-control-theme w-75" placeholder="Item adicional">
+                            <input type="number" class="form-control form-control-theme w-25" placeholder="Precio">
+                        `;
+                        // Insert before the button
+                        addItemBtn.before(newRow);
+                    });
+                }
+            }
+        });
+    </script>
 </body>
 
 </html>

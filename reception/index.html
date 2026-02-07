@@ -35,7 +35,7 @@
         <div class="d-flex flex-column py-3 h-100 justify-content-between">
             <ul class="nav flex-column mb-auto">
                 <li class="nav-item">
-                    <a href="../index.html" class="nav-link">
+                    <a href="../dashboard/index.html" class="nav-link">
                         <i class="fa-solid fa-chart-line"></i>
                         <span>Dashboard</span>
                     </a>
@@ -134,7 +134,8 @@
                     <h2 class="mb-1">Recepción Inteligente</h2>
                     <p class="text-muted mb-0">Gestión de tickets en tiempo real</p>
                 </div>
-                <button class="btn btn-primary-glow rounded-pill px-4 py-2 fw-semibold">
+                <button class="btn btn-primary-glow rounded-pill px-4 py-2 fw-semibold" data-bs-toggle="modal"
+                    data-bs-target="#newTicketModal">
                     <i class="fa-solid fa-plus me-2"></i> Nuevo Ticket
                 </button>
             </div>
@@ -189,9 +190,40 @@
 
             <!-- Recent Tickets Table -->
             <div class="card-glass">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="mb-0">Tickets Recientes</h5>
-                    <button class="btn btn-outline-light btn-sm">Ver Todo</button>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Tickets Recientes</h5>
+                        <button class="btn btn-outline-light btn-sm" onclick="resetFilters()"><i
+                                class="fa-solid fa-filter-circle-xmark me-1"></i>Limpiar Filtros</button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="row g-2">
+                        <div class="col-12 col-md-3">
+                            <label for="filter-model" class="form-label text-muted small mb-1">Modelo</label>
+                            <input type="text" id="filter-model" class="form-control form-control-theme form-control-sm"
+                                placeholder="Buscar...">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="filter-fault" class="form-label text-muted small mb-1">Falla Reportada</label>
+                            <input type="text" id="filter-fault" class="form-control form-control-theme form-control-sm"
+                                placeholder="Buscar...">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="filter-status" class="form-label text-muted small mb-1">Estado</label>
+                            <select id="filter-status" class="form-select form-select-theme form-select-sm">
+                                <option value="">Todos</option>
+                                <option value="En Reparación">En Reparación</option>
+                                <option value="Diagnóstico">Diagnóstico</option>
+                                <option value="Listo">Listo</option>
+                                <option value="Entregado">Entregado</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="filter-date" class="form-label text-muted small mb-1">Fecha de Ingreso</label>
+                            <input type="date" id="filter-date" class="form-control form-control-theme form-control-sm">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="table-responsive">
@@ -215,7 +247,33 @@
                                 <td>Pantalla rota</td>
                                 <td><span class="badge-status badge-progress">En Reparación</span></td>
                                 <td class="text-muted">Hace 2h</td>
-                                <td><i class="fa-solid fa-ellipsis-vertical text-muted cursor-pointer"></i></td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end glass-modal border-theme shadow">
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-eye me-2 text-info"></i>Ver Detalles</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-pen me-2 text-warning"></i>Editar</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-rotate me-2 text-success"></i>Cambiar
+                                                    Estado</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-brands fa-whatsapp me-2 text-success"></i>Enviar
+                                                    WhatsApp</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-print me-2 text-theme"></i>Imprimir
+                                                    Recibo</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider border-theme">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href="#"><i
+                                                        class="fa-solid fa-trash me-2"></i>Eliminar</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
                                 <td class="fw-bold text-accent">#T-4922</td>
@@ -224,7 +282,33 @@
                                 <td>No enciende</td>
                                 <td><span class="badge-status badge-pending">Diagnóstico</span></td>
                                 <td class="text-muted">Hace 4h</td>
-                                <td><i class="fa-solid fa-ellipsis-vertical text-muted cursor-pointer"></i></td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end glass-modal border-theme shadow">
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-eye me-2 text-info"></i>Ver Detalles</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-pen me-2 text-warning"></i>Editar</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-rotate me-2 text-success"></i>Cambiar
+                                                    Estado</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-brands fa-whatsapp me-2 text-success"></i>Enviar
+                                                    WhatsApp</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-print me-2 text-theme"></i>Imprimir
+                                                    Recibo</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider border-theme">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href="#"><i
+                                                        class="fa-solid fa-trash me-2"></i>Eliminar</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
                                 <td class="fw-bold text-accent">#T-4921</td>
@@ -233,7 +317,27 @@
                                 <td>Cambio batería</td>
                                 <td><span class="badge-status badge-completed">Listo</span></td>
                                 <td class="text-muted">Ayer</td>
-                                <td><i class="fa-solid fa-ellipsis-vertical text-muted cursor-pointer"></i></td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end glass-modal border-secondary shadow">
+                                            <li><a class="dropdown-item text-light" href="#"><i
+                                                        class="fa-solid fa-eye me-2 text-info"></i>Ver Detalles</a></li>
+                                            <li><a class="dropdown-item text-light" href="#"><i
+                                                        class="fa-solid fa-pen me-2 text-warning"></i>Editar</a></li>
+                                            <li><a class="dropdown-item text-light" href="#"><i
+                                                        class="fa-solid fa-print me-2 text-light"></i>Imprimir
+                                                    Recibo</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider border-secondary">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href="#"><i
+                                                        class="fa-solid fa-trash me-2"></i>Eliminar</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
                                 <td class="fw-bold text-accent">#T-4920</td>
@@ -242,7 +346,27 @@
                                 <td>Limpieza prof.</td>
                                 <td><span class="badge-status badge-completed">Entregado</span></td>
                                 <td class="text-muted">03 Feb</td>
-                                <td><i class="fa-solid fa-ellipsis-vertical text-muted cursor-pointer"></i></td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end glass-modal border-theme shadow">
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-eye me-2 text-info"></i>Ver Detalles</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-pen me-2 text-warning"></i>Editar</a></li>
+                                            <li><a class="dropdown-item text-theme" href="#"><i
+                                                        class="fa-solid fa-print me-2 text-theme"></i>Imprimir
+                                                    Recibo</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider border-theme">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href="#"><i
+                                                        class="fa-solid fa-trash me-2"></i>Eliminar</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -251,9 +375,230 @@
         </div>
     </main>
 
+    <!-- Modal: Nuevo Ticket -->
+    <div class="modal fade" id="newTicketModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal rounded-4">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-ticket me-2 text-primary"></i>Nuevo Ticket
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="newTicketForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Cliente</label>
+                            <input type="text" class="form-control form-control-theme" placeholder="Nombre completo">
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="form-label text-muted small">Dispositivo</label>
+                                <input type="text" class="form-control form-control-theme" placeholder="Ej: iPhone 13">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label text-muted small">Contraseña/Patrón</label>
+                                <input type="text" class="form-control form-control-theme" placeholder="Opcional">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Falla Reportada</label>
+                            <textarea class="form-control form-control-theme" rows="3"
+                                placeholder="Describe el problema..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Fotos del Dispositivo (Solo Cámara)</label>
+                            <div class="bg-card-theme border border-theme rounded p-3 text-center">
+                                <!-- Camera Feed (Hidden by default) -->
+                                <div id="camera-ui" class="d-none">
+                                    <video id="video-feed" class="w-100 rounded mb-2" autoplay playsinline
+                                        style="max-height: 200px; object-fit: cover;"></video>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <button type="button" id="snap-btn"
+                                            class="btn btn-light rounded-circle p-3 shadow">
+                                            <i class="fa-solid fa-camera text-dark fa-lg"></i>
+                                        </button>
+                                        <button type="button" id="close-camera-btn"
+                                            class="btn btn-outline-danger rounded-circle p-3">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Placeholder / Start Button -->
+                                <div id="camera-start">
+                                    <button type="button" id="start-camera-btn"
+                                        class="btn btn-outline-secondary border-dashed w-100 py-4">
+                                        <i class="fa-solid fa-camera fa-2x mb-2 d-block"></i>
+                                        Tomar Foto
+                                    </button>
+                                </div>
+
+                                <!-- Canvas for capturing (Hidden) -->
+                                <canvas id="camera-canvas" class="d-none"></canvas>
+
+                                <!-- Preview Area -->
+                                <div id="photo-preview" class="d-flex gap-2 mt-3 overflow-auto"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Prioridad</label>
+                            <select class="form-select form-select-theme">
+                                <option value="normal">Normal</option>
+                                <option value="high">Alta (Urgente)</option>
+                                <option value="low">Baja</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary-glow px-4">Crear Ticket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/rbac-sidebar.js"></script>
+    <!-- Webcam Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('start-camera-btn');
+            const closeBtn = document.getElementById('close-camera-btn');
+            const snapBtn = document.getElementById('snap-btn');
+            const video = document.getElementById('video-feed');
+            const canvas = document.getElementById('camera-canvas');
+            const cameraUi = document.getElementById('camera-ui');
+            const cameraStart = document.getElementById('camera-start');
+            const previewArea = document.getElementById('photo-preview');
+            let stream = null;
+
+            if (startBtn) {
+                startBtn.addEventListener('click', async () => {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                        video.srcObject = stream;
+                        cameraStart.classList.add('d-none');
+                        cameraUi.classList.remove('d-none');
+                    } catch (err) {
+                        alert('No se pudo acceder a la cámara. Asegúrate de dar permisos.');
+                        console.error(err);
+                    }
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    stopCamera();
+                });
+            }
+
+            if (snapBtn) {
+                snapBtn.addEventListener('click', () => {
+                    // Capture photo
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                    // Create thumbnail
+                    const imgUrl = canvas.toDataURL('image/png');
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'position-relative flex-shrink-0';
+                    imgContainer.innerHTML = `
+                        <img src="${imgUrl}" class="rounded border border-secondary" style="height: 60px; width: 60px; object-fit: cover;">
+                        <button type="button" class="btn-close btn-close-white position-absolute top-0 start-100 translate-middle badge bg-danger rounded-circle p-1" style="width:20px; height:20px; font-size: 0.5rem;" onclick="this.parentElement.remove()"></button>
+                    `;
+                    previewArea.appendChild(imgContainer);
+                });
+            }
+
+            // Stop camera when modal closes
+            const modal = document.getElementById('newTicketModal');
+            if (modal) {
+                modal.addEventListener('hidden.bs.modal', stopCamera);
+            }
+
+            function stopCamera() {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                video.srcObject = null;
+                cameraUi.classList.add('d-none');
+                cameraStart.classList.remove('d-none');
+            }
+        });
+    </script>
+    <!-- Filter Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const table = document.querySelector('table tbody');
+            const rows = table.querySelectorAll('tr');
+
+            const filterModel = document.getElementById('filter-model');
+            const filterFault = document.getElementById('filter-fault');
+            const filterStatus = document.getElementById('filter-status');
+            const filterDate = document.getElementById('filter-date');
+
+            function filterTable() {
+                const modelValue = filterModel.value.toLowerCase();
+                const faultValue = filterFault.value.toLowerCase();
+                const statusValue = filterStatus.value.toLowerCase();
+                const dateValue = filterDate.value; // YYYY-MM-DD
+
+                rows.forEach(row => {
+                    const modelText = row.children[2].textContent.toLowerCase();
+                    const faultText = row.children[3].textContent.toLowerCase();
+                    const statusText = row.children[4].textContent.toLowerCase();
+                    // Assuming date is in column 5 (index 5) or we map "Hace 2h" to today for demo purposes
+                    // For static demo without real dates, we might skip date exact matching or just mock it.
+                    // Let's implement basic string matching for now.
+
+                    let show = true;
+
+                    if (modelValue && !modelText.includes(modelValue)) show = false;
+                    if (faultValue && !faultText.includes(faultValue)) show = false;
+                    if (statusValue && !statusText.includes(statusValue)) show = false;
+
+                    // Simple date logic for demo: if date filter is set, show random results or nothing since we have "Hace Xh"
+                    // To be useful in this static demo, let's treat date filter as strict visual reset if it's not empty, 
+                    // or maybe just ignore it since data is relative string. 
+                    // Actually, let's mock it: if date is selected, filter by "Ayer" or date string if present.
+                    // row.children[5] is "Ingreso" -> "Hace 2h", "Ayer", "03 Feb"
+                    const dateText = row.children[5].textContent.trim();
+                    if (dateValue) {
+                        // Very basic mapping for demo purposes
+                        // If user picks today, match "hace", if yesterday match "ayer"
+                        const selectedDate = new Date(dateValue);
+                        const today = new Date();
+                        const isToday = selectedDate.toDateString() === today.toDateString();
+
+                        if (isToday && !dateText.toLowerCase().includes('hace')) show = false;
+                        if (!isToday && dateText.toLowerCase().includes('hace')) show = false;
+                    }
+
+                    row.style.display = show ? '' : 'none';
+                });
+            }
+
+            // Events
+            [filterModel, filterFault, filterStatus, filterDate].forEach(input => {
+                input.addEventListener('input', filterTable);
+            });
+
+            // Global helper
+            window.resetFilters = () => {
+                filterModel.value = '';
+                filterFault.value = '';
+                filterStatus.value = '';
+                filterDate.value = '';
+                filterTable();
+            }
+        });
+    </script>
 </body>
 
 </html>

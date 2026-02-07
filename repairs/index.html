@@ -35,7 +35,7 @@
         <div class="d-flex flex-column py-3 h-100 justify-content-between">
             <ul class="nav flex-column mb-auto">
                 <li class="nav-item">
-                    <a href="../index.html" class="nav-link">
+                    <a href="../dashboard/index.html" class="nav-link">
                         <i class="fa-solid fa-chart-line"></i>
                         <span>Dashboard</span>
                     </a>
@@ -139,14 +139,15 @@
             <div class="row g-4 overflow-auto flex-nowrap pb-4" style="min-height: 70vh;">
                 <!-- Column: Pending -->
                 <div class="col-12 col-md-4 col-xl-3">
-                    <div class="card-glass h-100 pb-2">
+                    <div id="col-pending" class="card-glass h-100 pb-2">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h6 class="fw-bold text-muted text-uppercase mb-0">En Espera <span
-                                    class="badge bg-secondary ms-2">4</span></h6>
+                            <h6 class="fw-bold text-muted text-uppercase mb-0">En Espera <span id="count-pending"
+                                    class="badge bg-secondary ms-2">2</span></h6>
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-secondary shadow-sm">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
+                            data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-danger-subtle text-danger">Urgente</span>
                                 <small class="text-muted">#T-4919</small>
@@ -160,7 +161,8 @@
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-secondary shadow-sm">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
+                            data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-warning-subtle text-warning">Normal</span>
                                 <small class="text-muted">#T-4925</small>
@@ -177,14 +179,16 @@
 
                 <!-- Column: In Progress -->
                 <div class="col-12 col-md-4 col-xl-3">
-                    <div class="card-glass h-100 pb-2" style="border-top: 3px solid var(--primary-color);">
+                    <div id="col-progress" class="card-glass h-100 pb-2"
+                        style="border-top: 3px solid var(--primary-color);">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h6 class="fw-bold text-primary text-uppercase mb-0">En Progreso <span
+                            <h6 class="fw-bold text-primary text-uppercase mb-0">En Progreso <span id="count-progress"
                                     class="badge bg-primary ms-2">2</span></h6>
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-primary shadow-sm">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
+                            data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-info-subtle text-info">Diagnóstico</span>
                                 <small class="text-muted">#T-4922</small>
@@ -204,14 +208,15 @@
 
                 <!-- Column: Testing -->
                 <div class="col-12 col-md-4 col-xl-3">
-                    <div class="card-glass h-100 pb-2">
+                    <div id="col-testing" class="card-glass h-100 pb-2">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h6 class="fw-bold text-info text-uppercase mb-0">Pruebas / QA <span
+                            <h6 class="fw-bold text-info text-uppercase mb-0">Pruebas / QA <span id="count-testing"
                                     class="badge bg-info ms-2">1</span></h6>
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-secondary shadow-sm">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
+                            data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-primary-subtle text-primary">Revisión</span>
                                 <small class="text-muted">#T-4918</small>
@@ -228,15 +233,15 @@
 
                 <!-- Column: Done -->
                 <div class="col-12 col-md-4 col-xl-3">
-                    <div class="card-glass h-100 pb-2" style="border-top: 3px solid #22c55e;">
+                    <div id="col-done" class="card-glass h-100 pb-2" style="border-top: 3px solid #22c55e;">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h6 class="fw-bold text-success text-uppercase mb-0">Listo <span
+                            <h6 class="fw-bold text-success text-uppercase mb-0">Listo <span id="count-done"
                                     class="badge bg-success ms-2">3</span></h6>
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="p-3 mb-3 bg-dark bg-opacity-50 rounded border border-success shadow-sm"
-                            style="opacity: 0.8;">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" style="opacity: 0.8;"
+                            data-bs-toggle="modal" data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-success-subtle text-success">Facturar</span>
                                 <small class="text-muted">#T-4915</small>
@@ -254,9 +259,145 @@
         </div>
     </main>
 
+    <!-- Modal: Actualizar Estado -->
+    <div class="modal fade" id="updateRepairModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal rounded-4">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i
+                            class="fa-solid fa-screwdriver-wrench me-2 text-primary"></i>Actualizar Reparación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-1">MacBook Pro 16" - No carga</h6>
+                        <p class="text-muted small">Ticket #T-4919 • Cliente: Design Studio</p>
+                    </div>
+
+                    <form id="updateRepairForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Nuevo Estado</label>
+                            <select class="form-select form-select-theme">
+                                <option value="pending">En Espera</option>
+                                <option value="progress">En Progreso</option>
+                                <option value="testing">Pruebas / QA</option>
+                                <option value="done">Listo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Notas del Técnico</label>
+                            <textarea class="form-control form-control-theme" rows="3"
+                                placeholder="Detalles del trabajo realizado..."></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="notifyClient">
+                            <label class="form-check-label text-theme" for="notifyClient">
+                                Notificar al cliente por correo/SMS
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" id="saveRepairBtn" class="btn btn-primary-glow px-4">Actualizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/rbac-sidebar.js"></script>
+    <script>
+        // Repair Status Workflow
+        document.addEventListener('DOMContentLoaded', function () {
+            let activeCard = null;
+
+            // Capture the card that opened the modal
+            const cards = document.querySelectorAll('[data-bs-toggle="modal"][data-bs-target="#updateRepairModal"]');
+            cards.forEach(card => {
+                card.addEventListener('click', function () {
+                    activeCard = this;
+                    // Optional: Populate modal with card data if needed
+                    // const title = this.querySelector('h6').textContent;
+                    // ...
+                });
+            });
+
+            // Handle Save Button
+            document.getElementById('saveRepairBtn').addEventListener('click', function () {
+                if (!activeCard) return;
+
+                const newStatus = document.querySelector('#updateRepairForm select').value;
+                let targetColId = '';
+
+                // Map status to column ID
+                switch (newStatus) {
+                    case 'pending': targetColId = 'col-pending'; break;
+                    case 'progress': targetColId = 'col-progress'; break;
+                    case 'testing': targetColId = 'col-testing'; break;
+                    case 'done': targetColId = 'col-done'; break;
+                }
+
+                if (targetColId) {
+                    // Move the card
+                    const targetCol = document.getElementById(targetColId);
+                    targetCol.appendChild(activeCard);
+
+                    // Update Status Badge
+                    const badge = activeCard.querySelector('.badge');
+                    if (badge) {
+                        // Keep base badge class
+                        badge.className = 'badge';
+
+                        switch (newStatus) {
+                            case 'pending':
+                                badge.classList.add('bg-secondary-subtle', 'text-secondary');
+                                badge.textContent = 'En Espera';
+                                break;
+                            case 'progress':
+                                badge.classList.add('bg-primary-subtle', 'text-primary');
+                                badge.textContent = 'En Progreso';
+                                break;
+                            case 'testing':
+                                badge.classList.add('bg-info-subtle', 'text-info');
+                                badge.textContent = 'Pruebas';
+                                break;
+                            case 'done':
+                                badge.classList.add('bg-success-subtle', 'text-success');
+                                badge.textContent = 'Listo';
+                                break;
+                        }
+                    }
+
+                    // Update Counters
+                    updateCounters();
+
+                    // Close Modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('updateRepairModal'));
+                    modal.hide();
+
+                    // Optional: Visual feedback
+                    activeCard.classList.add('bg-theme'); // highlight briefly?
+                }
+            });
+
+            function updateCounters() {
+                const cols = ['pending', 'progress', 'testing', 'done'];
+                cols.forEach(status => {
+                    const col = document.getElementById('col-' + status);
+                    const count = col.querySelectorAll('.card-glass.cursor-pointer').length; // Only count cards
+                    document.getElementById('count-' + status).textContent = count;
+                });
+            }
+
+            // Initial count update to fix hardcoded values
+            updateCounters();
+        });
+    </script>
 </body>
 
 </html>

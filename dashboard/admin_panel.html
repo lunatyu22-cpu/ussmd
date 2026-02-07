@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFixLabs - Panel Administrativo</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <script>
+        // Auth Check
+        const role = localStorage.getItem('userRole');
+        if (role !== 'superadmin') {
+            alert('Acceso Denegado: Esta página es exclusiva para Super Administradores.');
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <!-- Sidebar content will be dynamic, but keeping structure for consistent styling -->
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-2 text-white">
+                <i class="fa-solid fa-microchip fa-xl text-info"></i>
+                <span class="fs-5 fw-bold logo-text">SmartFixLabs</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column py-3 h-100 justify-content-between">
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <!-- Admin Panel (highlighted) -->
+                <li class="nav-item">
+                    <a href="admin_panel.html" class="nav-link active">
+                        <i class="fa-solid fa-lock text-warning"></i>
+                        <span>Panel Admin</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../reception/index.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Recepción</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../repairs/index.html" class="nav-link">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Reparaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../inventory/index.html" class="nav-link">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../ecommerce/index.html" class="nav-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>E-commerce</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../quotes/index.html" class="nav-link">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Cotizador</span>
+                    </a>
+                </li>
+
+
+            </ul>
+
+            <ul class="nav flex-column mb-4">
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-navbar mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link text-white p-0 d-none d-md-block" id="sidebarToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+                <button class="btn btn-link text-white p-0 d-md-none" id="mobileToggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+                <h4 class="mb-0 fw-bold">Administración de Licencias</h4>
+            </div>
+            <div class="user-profile">
+                <div class="text-end">
+                    <div class="fw-bold fs-6">Super Admin</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Acceso Total</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid p-0">
+            <div class="row g-4">
+
+                <!-- Key Generator -->
+                <div class="col-12 col-md-4">
+                    <div class="card-glass h-100">
+                        <h5 class="mb-4 text-primary"><i class="fa-solid fa-key me-2"></i>Generar Nueva Key</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Licencia</label>
+                            <select class="form-select mb-3" id="licenseType">
+                                <option value="monthly">Mensual ($29.99)</option>
+                                <option value="yearly">Anual ($299.99)</option>
+                                <option value="lifetime">Vitalicia ($999.00)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary w-100 mb-4" onclick="generateKey()">
+                            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Generar Clave
+                        </button>
+
+                        <div class="p-3 bg-light rounded text-center d-none" id="keyOutputBox">
+                            <small class="text-muted d-block mb-1">Clave Generada:</small>
+                            <h5 class="fw-bold font-monospace text-success mb-2" id="generatedKey">XXXX-XXXX-XXXX</h5>
+                            <button class="btn btn-sm btn-outline-secondary"
+                                onclick="navigator.clipboard.writeText(document.getElementById('generatedKey').innerText); alert('Copiado!')">
+                                <i class="fa-regular fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Management -->
+                <div class="col-12 col-md-8">
+                    <div class="card-glass h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="mb-0">Ventas Recientes</h5>
+                            <span class="badge bg-success">Total Mes: $4,520</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Licencia</th>
+                                        <th>Fecha</th>
+                                        <th>Monto</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TechMaster Solutions</td>
+                                        <td>Anual</td>
+                                        <td>05 Feb 2026</td>
+                                        <td>$299.99</td>
+                                        <td><span class="badge bg-success-subtle text-success">Pagado</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Juan Repair Shop</td>
+                                        <td>Mensual</td>
+                                        <td>05 Feb 2026</td>
+                                        <td>$29.99</td>
+                                        <td><span class="badge bg-success-subtle text-success">Pagado</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>FixIt Fast</td>
+                                        <td>Vitalicia</td>
+                                        <td>04 Feb 2026</td>
+                                        <td>$999.00</td>
+                                        <td><span class="badge bg-warning-subtle text-warning">Pendiente</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/rbac-sidebar.js"></script>
+    <script>
+        function generateKey() {
+            // Simple mockup random string generator
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 16; i++) {
+                if (i > 0 && i % 4 === 0) result += '-';
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            document.getElementById('generatedKey').innerText = result;
+            document.getElementById('keyOutputBox').classList.remove('d-none');
+        }
+    </script>
+</body>
+
+</html>

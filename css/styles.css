@@ -12,6 +12,43 @@
     --glass-border: rgba(255, 255, 255, 0.1);
 }
 
+/* Light Mode Overrides */
+body.light-mode {
+    --secondary-color: #ffffff;
+    --bg-dark: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.05);
+}
+
+/* Specific Light Mode Adjustments */
+body.light-mode .sidebar {
+    background: #ffffff;
+    border-right: 1px solid var(--border-color);
+}
+
+body.light-mode .sidebar .nav-link:hover,
+body.light-mode .sidebar .nav-link.active {
+    background: #f1f5f9;
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+body.light-mode .sidebar-header .logo-text {
+    color: #1e293b;
+}
+
+body.light-mode .card-glass {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .table-custom td {
+    background: #ffffff;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-dark);
@@ -20,7 +57,12 @@ body {
 }
 
 /* Typography Overrides */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-weight: 600;
     letter-spacing: -0.025em;
 }
@@ -65,7 +107,8 @@ h1, h2, h3, h4, h5, h6 {
     border-left: 3px solid transparent;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
     color: var(--accent-color);
     background: rgba(255, 255, 255, 0.05);
     border-left-color: var(--accent-color);
@@ -89,7 +132,7 @@ h1, h2, h3, h4, h5, h6 {
     min-height: 100vh;
 }
 
-.sidebar.collapsed + .main-content {
+.sidebar.collapsed+.main-content {
     margin-left: 80px;
 }
 
@@ -107,7 +150,8 @@ h1, h2, h3, h4, h5, h6 {
     position: sticky;
     top: 0;
     z-index: 900;
-    margin: -2rem -2rem 2rem -2rem; /* Negate padding of main-content */
+    margin: -2rem -2rem 2rem -2rem;
+    /* Negate padding of main-content */
     padding: 0 2rem;
 }
 
@@ -231,9 +275,20 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
 }
 
-.badge-pending { background: rgba(234, 179, 8, 0.1); color: #eab308; }
-.badge-progress { background: rgba(37, 99, 234, 0.1); color: #3b82f6; }
-.badge-completed { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+.badge-pending {
+    background: rgba(234, 179, 8, 0.1);
+    color: #eab308;
+}
+
+.badge-progress {
+    background: rgba(37, 99, 234, 0.1);
+    color: #3b82f6;
+}
+
+.badge-completed {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
 
 /* Buttons */
 .btn-primary-glow {
@@ -255,16 +310,244 @@ h1, h2, h3, h4, h5, h6 {
     .sidebar {
         transform: translateX(-100%);
     }
-    
+
     .sidebar.active {
         transform: translateX(0);
     }
-    
+
     .main-content {
         margin-left: 0;
     }
-    
-    .sidebar.collapsed + .main-content {
+
+    .sidebar.collapsed+.main-content {
         margin-left: 0;
     }
+}
+
+/* Sidebar Overlay (Mobile) */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================
+   Utility Classes (Theme Aware)
+   ========================================= */
+.text-xs {
+    font-size: 0.7rem !important;
+}
+
+/* Backgrounds */
+.bg-theme {
+    background-color: var(--bg-dark) !important;
+}
+
+.bg-card-theme {
+    background-color: var(--bg-card) !important;
+}
+
+/* Text Colors */
+.text-theme {
+    color: var(--text-main) !important;
+}
+
+.text-muted-theme {
+    color: var(--text-muted) !important;
+}
+
+/* Borders */
+.border-theme {
+    border-color: var(--border-color) !important;
+}
+
+/* Inputs & Selects */
+.form-control-theme,
+.form-select-theme {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.form-control-theme:focus,
+.form-select-theme:focus {
+    background-color: var(--bg-card);
+    border-color: var(--primary-color);
+    color: var(--text-main);
+    box-shadow: 0 0 0 0.25rem rgba(37, 99, 234, 0.25);
+}
+
+.form-control-theme::placeholder {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   Landing Page Styles
+   ========================================= */
+/* =========================================
+   Landing Page Styles
+   ========================================= */
+body.landing-page {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+    color: white;
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+    border-radius: 0 0 2rem 2rem;
+}
+
+.product-card {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--bg-card);
+    overflow: hidden;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-color) !important;
+}
+
+/* Landing Page Navbar Overrides */
+.navbar-light {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-light .navbar-brand {
+    color: var(--text-main) !important;
+}
+
+.navbar-light .nav-link {
+    color: var(--text-muted) !important;
+}
+
+.navbar-light .nav-link:hover,
+.navbar-light .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.technician-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 2rem;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.technician-btn:hover {
+    background-color: #1d4ed8;
+    /* darker blue */
+    color: white;
+}
+
+
+/* =========================================
+   Global Bootstrap Overrides (Theme Enforcement)
+   ========================================= */
+
+/* Inputs & Selects - Global Override */
+.form-control,
+.form-select {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-card) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 0 0 0.25rem rgba(37, 99, 234, 0.25) !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 1;
+}
+
+/* Modals - Global Override */
+.modal-content {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border-color);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+body.light-mode .btn-close {
+    filter: none;
+}
+
+/* Dropdowns - Global Override */
+.dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-main);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: rgba(37, 99, 234, 0.1);
+    color: var(--primary-color);
+}
+
+/* Text Utilities - Global Override */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-dark {
+    color: var(--text-main) !important;
+    /* In dark mode, text-dark should actually be light to be visible */
+}
+
+/* Correcting 'text-dark' for light mode specifically */
+body.light-mode .text-dark {
+    color: #212529 !important;
+}
+
+/* List Groups */
+.list-group-item {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
 }
