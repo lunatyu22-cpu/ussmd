@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Drag and Drop Implemented -->
 <html lang="es">
 
 <head>
@@ -146,8 +147,8 @@
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
-                            data-bs-target="#updateRepairModal">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer repair-card" draggable="true"
+                            id="card-1" data-bs-toggle="modal" data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-danger-subtle text-danger">Urgente</span>
                                 <small class="text-muted">#T-4919</small>
@@ -161,8 +162,8 @@
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
-                            data-bs-target="#updateRepairModal">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer repair-card" draggable="true"
+                            id="card-2" data-bs-toggle="modal" data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-warning-subtle text-warning">Normal</span>
                                 <small class="text-muted">#T-4925</small>
@@ -187,8 +188,8 @@
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
-                            data-bs-target="#updateRepairModal">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer repair-card" draggable="true"
+                            id="card-3" data-bs-toggle="modal" data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-info-subtle text-info">Diagnóstico</span>
                                 <small class="text-muted">#T-4922</small>
@@ -215,8 +216,8 @@
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" data-bs-toggle="modal"
-                            data-bs-target="#updateRepairModal">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer repair-card" draggable="true"
+                            id="card-4" data-bs-toggle="modal" data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-primary-subtle text-primary">Revisión</span>
                                 <small class="text-muted">#T-4918</small>
@@ -240,8 +241,9 @@
                         </div>
 
                         <!-- Repair Card -->
-                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer" style="opacity: 0.8;"
-                            data-bs-toggle="modal" data-bs-target="#updateRepairModal">
+                        <div class="card-glass mb-3 p-3 shadow-sm cursor-pointer repair-card" draggable="true"
+                            id="card-5" style="opacity: 0.8;" data-bs-toggle="modal"
+                            data-bs-target="#updateRepairModal">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="badge bg-success-subtle text-success">Facturar</span>
                                 <small class="text-muted">#T-4915</small>
@@ -312,30 +314,85 @@
     <script src="../js/main.js"></script>
     <script src="../js/rbac-sidebar.js"></script>
     <script>
-        // Repair Status Workflow
+        // Repair Status Workflow & Drag and Drop
         document.addEventListener('DOMContentLoaded', function () {
             let activeCard = null;
 
+            // --- Modal Logic ---
             // Capture the card that opened the modal
             const cards = document.querySelectorAll('[data-bs-toggle="modal"][data-bs-target="#updateRepairModal"]');
             cards.forEach(card => {
                 card.addEventListener('click', function () {
                     activeCard = this;
-                    // Optional: Populate modal with card data if needed
-                    // const title = this.querySelector('h6').textContent;
-                    // ...
                 });
             });
 
-            // Handle Save Button
+            // Handle Save Button in Modal
             document.getElementById('saveRepairBtn').addEventListener('click', function () {
                 if (!activeCard) return;
 
                 const newStatus = document.querySelector('#updateRepairForm select').value;
-                let targetColId = '';
+                moveCardToStatus(activeCard, newStatus);
 
-                // Map status to column ID
-                switch (newStatus) {
+                // Close Modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('updateRepairModal'));
+                modal.hide();
+            });
+
+            // --- Drag and Drop Logic ---
+            const draggables = document.querySelectorAll('.repair-card');
+            const columns = document.querySelectorAll('[id^="col-"]'); // Select all columns starting with col-
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', () => {
+                    draggable.classList.add('dragging');
+                    activeCard = draggable; // Track dragged card
+                });
+
+                draggable.addEventListener('dragend', () => {
+                    draggable.classList.remove('dragging');
+                    activeCard = null;
+                });
+            });
+
+            columns.forEach(column => {
+                column.addEventListener('dragover', e => {
+                    e.preventDefault(); // Enable dropping
+                    column.classList.add('drag-over');
+                });
+
+                column.addEventListener('dragleave', () => {
+                    column.classList.remove('drag-over');
+                });
+
+                column.addEventListener('drop', e => {
+                    e.preventDefault();
+                    column.classList.remove('drag-over');
+                    const draggable = document.querySelector('.dragging');
+                    if (draggable) {
+                        column.appendChild(draggable);
+
+                        // Determine new status based on column ID
+                        let newStatus = '';
+                        if (column.id === 'col-pending') newStatus = 'pending';
+                        else if (column.id === 'col-progress') newStatus = 'progress';
+                        else if (column.id === 'col-testing') newStatus = 'testing';
+                        else if (column.id === 'col-done') newStatus = 'done';
+
+                        // Update the card's visual status
+                        updateCardVisuals(draggable, newStatus);
+
+                        // Update counters
+                        updateCounters();
+                    }
+                });
+            });
+
+            // --- Helper Functions ---
+
+            function moveCardToStatus(card, status) {
+                let targetColId = '';
+                switch (status) {
                     case 'pending': targetColId = 'col-pending'; break;
                     case 'progress': targetColId = 'col-progress'; break;
                     case 'testing': targetColId = 'col-testing'; break;
@@ -343,58 +400,54 @@
                 }
 
                 if (targetColId) {
-                    // Move the card
                     const targetCol = document.getElementById(targetColId);
-                    targetCol.appendChild(activeCard);
-
-                    // Update Status Badge
-                    const badge = activeCard.querySelector('.badge');
-                    if (badge) {
-                        // Keep base badge class
-                        badge.className = 'badge';
-
-                        switch (newStatus) {
-                            case 'pending':
-                                badge.classList.add('bg-secondary-subtle', 'text-secondary');
-                                badge.textContent = 'En Espera';
-                                break;
-                            case 'progress':
-                                badge.classList.add('bg-primary-subtle', 'text-primary');
-                                badge.textContent = 'En Progreso';
-                                break;
-                            case 'testing':
-                                badge.classList.add('bg-info-subtle', 'text-info');
-                                badge.textContent = 'Pruebas';
-                                break;
-                            case 'done':
-                                badge.classList.add('bg-success-subtle', 'text-success');
-                                badge.textContent = 'Listo';
-                                break;
-                        }
-                    }
-
-                    // Update Counters
+                    targetCol.appendChild(card);
+                    updateCardVisuals(card, status);
                     updateCounters();
-
-                    // Close Modal
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('updateRepairModal'));
-                    modal.hide();
-
-                    // Optional: Visual feedback
-                    activeCard.classList.add('bg-theme'); // highlight briefly?
                 }
-            });
+            }
+
+            function updateCardVisuals(card, status) {
+                const badge = card.querySelector('.badge');
+                if (badge) {
+                    // Keep base badge class if needed, or reset
+                    badge.className = 'badge';
+
+                    switch (status) {
+                        case 'pending':
+                            badge.classList.add('bg-secondary-subtle', 'text-secondary');
+                            badge.textContent = 'En Espera';
+                            break;
+                        case 'progress':
+                            badge.classList.add('bg-primary-subtle', 'text-primary');
+                            badge.textContent = 'En Progreso';
+                            break;
+                        case 'testing':
+                            badge.classList.add('bg-info-subtle', 'text-info');
+                            badge.textContent = 'Pruebas';
+                            break;
+                        case 'done':
+                            badge.classList.add('bg-success-subtle', 'text-success');
+                            badge.textContent = 'Listo';
+                            break;
+                    }
+                }
+
+                // Optional: Flash effect
+                card.classList.add('bg-theme');
+                setTimeout(() => card.classList.remove('bg-theme'), 500);
+            }
 
             function updateCounters() {
                 const cols = ['pending', 'progress', 'testing', 'done'];
                 cols.forEach(status => {
                     const col = document.getElementById('col-' + status);
-                    const count = col.querySelectorAll('.card-glass.cursor-pointer').length; // Only count cards
+                    const count = col.querySelectorAll('.repair-card').length;
                     document.getElementById('count-' + status).textContent = count;
                 });
             }
 
-            // Initial count update to fix hardcoded values
+            // Initial count update
             updateCounters();
         });
     </script>

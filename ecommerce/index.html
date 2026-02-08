@@ -132,7 +132,12 @@
                     <h2 class="mb-1">Panel E-commerce</h2>
                     <p class="text-muted mb-0">Gestión de tienda online y pedidos.</p>
                 </div>
-                <button class="btn btn-primary-glow"><i class="fa-solid fa-rotate me-2"></i> Sincronizar</button>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary-glow" data-bs-toggle="modal" data-bs-target="#newSaleModal">
+                        <i class="fa-solid fa-cash-register me-2"></i> Nueva Venta
+                    </button>
+                    <button class="btn btn-outline-light"><i class="fa-solid fa-rotate me-2"></i> Sincronizar</button>
+                </div>
             </div>
 
             <!-- Shop Stats -->
@@ -235,6 +240,209 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/rbac-sidebar.js"></script>
-</body>
+
+    <!-- Modal: Nueva Venta (Accesorios) -->
+    <div class="modal fade" id="newSaleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content glass-modal rounded-4">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fa-solid fa-cash-register me-2 text-primary"></i>Venta de Accesorios
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- Left: Product Selection -->
+                        <div class="col-md-7 border-end border-secondary">
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-secondary text-muted">
+                                        <i class="fa-solid fa-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control form-control-theme"
+                                        placeholder="Buscar accesorio...">
+                                </div>
+                            </div>
+
+                            <h6 class="text-muted mb-3 text-uppercase small fw-bold">Populares</h6>
+                            <div class="d-grid gap-2" style="grid-template-columns: repeat(2, 1fr);">
+                                <!-- Quick Add Item -->
+                                <button
+                                    class="btn btn-outline-light text-start p-2 d-flex align-items-center gap-2 add-to-cart-btn"
+                                    data-name="Protector Vidrio 9D" data-price="10">
+                                    <div class="bg-primary bg-opacity-10 p-2 rounded text-primary">
+                                        <i class="fa-solid fa-mobile-screen"></i>
+                                    </div>
+                                    <div class="lh-1">
+                                        <div class="fw-bold">Vidrio 9D</div>
+                                        <small class="text-muted">$10.00</small>
+                                    </div>
+                                </button>
+
+                                <button
+                                    class="btn btn-outline-light text-start p-2 d-flex align-items-center gap-2 add-to-cart-btn"
+                                    data-name="Cargador 20W" data-price="25">
+                                    <div class="bg-warning bg-opacity-10 p-2 rounded text-warning">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div class="lh-1">
+                                        <div class="fw-bold">Cargador 20W</div>
+                                        <small class="text-muted">$25.00</small>
+                                    </div>
+                                </button>
+
+                                <button
+                                    class="btn btn-outline-light text-start p-2 d-flex align-items-center gap-2 add-to-cart-btn"
+                                    data-name="Cable USB-C" data-price="12">
+                                    <div class="bg-info bg-opacity-10 p-2 rounded text-info">
+                                        <i class="fa-solid fa-cable-car"></i>
+                                    </div>
+                                    <div class="lh-1">
+                                        <div class="fw-bold">Cable USB-C</div>
+                                        <small class="text-muted">$12.00</small>
+                                    </div>
+                                </button>
+
+                                <button
+                                    class="btn btn-outline-light text-start p-2 d-flex align-items-center gap-2 add-to-cart-btn"
+                                    data-name="Funda Silicona" data-price="15">
+                                    <div class="bg-success bg-opacity-10 p-2 rounded text-success">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <div class="lh-1">
+                                        <div class="fw-bold">Funda Silicona</div>
+                                        <small class="text-muted">$15.00</small>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Cart Summary -->
+                        <div class="col-md-5 d-flex flex-column">
+                            <h6 class="text-muted mb-3 text-uppercase small fw-bold">Resumen de Venta</h6>
+
+                            <div class="flex-grow-1 overflow-auto mb-3" style="max-height: 250px;"
+                                id="cart-items-container">
+                                <!-- Cart Items will appear here -->
+                                <div class="text-center text-muted py-5" id="empty-cart-msg">
+                                    <i class="fa-solid fa-cart-shopping opacity-50 mb-2"></i>
+                                    <p class="small">El carrito está vacío</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Subtotal</span>
+                                    <span class="fw-bold" id="cart-total">$0.00</span>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-success" id="checkout-btn" disabled>
+                                        <i class="fa-solid fa-check me-2"></i> Cobrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Logic Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMsg = document.getElementById('empty-cart-msg');
+            const cartTotalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            let cart = [];
+
+            // Add to Cart
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const name = this.dataset.name;
+                    const price = parseFloat(this.dataset.price);
+
+                    addItemToCart(name, price);
+                });
+            });
+
+            function addItemToCart(name, price) {
+                // Check if item exists
+                const existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.qty++;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                renderCart();
+            }
+
+            function renderCart() {
+                // Clear container
+                cartItemsContainer.innerHTML = '';
+
+                if (cart.length === 0) {
+                    cartItemsContainer.appendChild(emptyCartMsg);
+                    checkoutBtn.disabled = true;
+                    cartTotalEl.textContent = '$0.00';
+                    return;
+                }
+
+                checkoutBtn.disabled = false;
+                let total = 0;
+
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.qty;
+                    total += itemTotal;
+
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'd-flex justify-content-between align-items-center mb-2 p-2 bg-theme bg-opacity-10 rounded';
+                    itemEl.innerHTML = `
+                        <div class="d-flex flex-column small">
+                            <span class="fw-bold">\${item.name}</span>
+                            <span class="text-muted">\${item.qty} x $\${item.price.toFixed(2)}</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold small">$\${itemTotal.toFixed(2)}</span>
+                            <button class="btn btn-sm btn-link text-danger p-0" onclick="removeItem(\${index})">
+                                <i class="fa-solid fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+
+                cartTotalEl.textContent = `$\${total.toFixed(2)}`;
+            }
+
+            // Expose remove function to window so onclick works
+            window.removeItem = function (index) {
+                cart.splice(index, 1);
+                renderCart();
+            };
+
+            // Checkout
+            checkoutBtn.addEventListener('click', () => {
+                // Simulate processing
+                checkoutBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Procesando...';
+
+                setTimeout(() => {
+                    alert('¡Venta realizada con éxito!');
+                    // Reset
+                    cart = [];
+                    renderCart();
+                    checkoutBtn.innerHTML = '<i class="fa-solid fa-check me-2"></i> Cobrar';
+
+                    // Close Modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('newSaleModal'));
+                    modal.hide();
+                }, 1000);
+            });
+        });
+    </script>
 
 </html>
